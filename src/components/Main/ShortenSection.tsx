@@ -16,6 +16,7 @@ const ShortenSection = () => {
     const [newShorten, setNewShorten] = useState<NewShortenType>({
         link: "", shortenVersion: "https://rel.ink/k4lKyk"
     })
+    const [error, setError] = useState(false); // yeni state
 
     const deleteLink = (link: string) => {
         setShortenLinks(prev => (
@@ -24,13 +25,17 @@ const ShortenSection = () => {
     }
 
     const addLink = (newLink: {link: string, shortenVersion: string}) => {
-        if(!newShorten.link) return
+        if(!newShorten.link) {
+            setError(true);
+            return;
+        }
 
         setShortenLinks(prev =>
             prev.some(item => item.link === newLink.link) ? prev : [...prev, newLink]
         );
 
         setNewShorten({link: "", shortenVersion: "https://rel.ink/k4lKyk"})
+        setError(false);
     }
 
     const fixText = (text: string, maxLength: number = 25) => {
@@ -41,8 +46,7 @@ const ShortenSection = () => {
         return text.slice(0, maxLength) + " ...";
     }
 
-    console.log(copiedLink)
-  return (
+    return (
         <div className="shorten container">
             <div className="shorten-header">
                 <picture>
@@ -50,7 +54,17 @@ const ShortenSection = () => {
                     <img src="/images/bg-shorten-desktop.svg" alt="Shorten background image" />
                 </picture>
                 <form action="">
-                    <input type="text" value={newShorten.link} onChange={(e) => setNewShorten({...newShorten, link: e.target.value})} aria-label="shorten it" placeholder="Shorten a link here..." required/>
+                    <div className="input-box">
+                        <input 
+                            type="text" 
+                            value={newShorten.link} 
+                            onChange={(e) => setNewShorten({...newShorten, link: e.target.value})} 
+                            aria-label="shorten it" 
+                            placeholder="Shorten a link here..." 
+                            className={error ? "red" : ""}
+                        />
+                        {error && <p className="error-message">Please enter a link</p>}
+                    </div>
                     <button className="blue-button" type="button" onClick={() => addLink(newShorten)}>Shorten it!</button>
                 </form>
             </div>
@@ -79,9 +93,7 @@ const ShortenSection = () => {
                                                     });
                                                 }}
                                             >
-                                                {
-                                                    copiedLink === item.shortenVersion ? <>Copied</> : <>Copy</>
-                                                }
+                                                {copiedLink === item.shortenVersion ? "Copied" : "Copy"}
                                             </button>
                                             <button className="delete" type="button" onClick={() => deleteLink(item.link)}>X</button>
                                         </div> 
@@ -94,7 +106,7 @@ const ShortenSection = () => {
                 </ul>
             </div>
         </div>
-  )
+    )
 }
 
 export default ShortenSection
