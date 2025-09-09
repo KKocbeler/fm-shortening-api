@@ -1,0 +1,78 @@
+footer {
+    background-color: var(--gray-950);
+    .footer-body {            
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        padding: 3rem 0;
+        
+        .footer-logo {
+            img {
+                filter: brightness(0) invert(1);
+            }
+        }
+
+        .footer-menu {
+            flex: 1;
+            .footer-menu__list {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 2rem;
+            
+                h3 {
+                    color: white;
+                    font-size: 1.125rem;
+                    margin-bottom: 1rem;
+                }
+
+                ul {
+                    li {
+                        text-transform: capitalize;
+                        margin-bottom: .5rem;
+                        transition: color .3s ease;
+                        &:hover {
+                            color: var(--blue-400);
+                        }
+                    }
+                }
+            }
+        }
+
+        .footer-media {
+            .footer-media__list {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+
+                img {
+                    transition: filter .2s ease;
+
+                    &:hover {
+                        filter: brightness(0) saturate(100%) invert(72%) sepia(94%) saturate(427%) hue-rotate(122deg) brightness(90%) contrast(78%);
+                    }
+                }
+            }
+
+        }
+    }
+
+    @media (min-width: 768px) {
+        .footer-body {
+            flex-direction: row;
+            align-items: start;
+            gap: 5rem;
+            .footer-menu {
+                .footer-menu__list {
+                    flex-direction: row;
+                    gap: 5rem;
+                    justify-content: end;
+                    align-items: start;
+                    text-align: start;
+                }
+            }
+        }
+    }
+}

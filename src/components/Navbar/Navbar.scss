@@ -1,0 +1,111 @@
+header {
+    nav {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 3rem;
+        padding: 1.5rem 0;
+
+        h1 {
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        .menu {
+            position: absolute;
+            top: 100%; left: 1rem; right: 1rem;
+            background-color: var(--purple-950);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-1rem);
+            transition: all .3s ease;
+            &.show {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .nav-menu {
+                li {
+                    margin-bottom: .5rem;
+                    &:hover {
+                        a {
+                            color: var(--gray-950);
+                            
+                        }
+                    }
+
+                    a {
+                        transition: color .3s ease;
+                    }
+                }
+            }
+            .auth-section {
+                display: flex;
+                align-items: center;
+                flex-direction: column;
+                gap: 1.5rem;
+                .login {
+                    transition: color .3s ease;
+
+                    &:hover {
+                        color: var(--gray-950);
+                    }
+                }
+                .signup {
+                    padding: .5rem 1rem;
+                    border-radius: 4rem;
+                    width: 100%;
+                }
+            }
+        }
+
+        .hamburger-menu {
+            display: block;
+            cursor: pointer;
+            img {
+                width: 2rem; height: auto;
+            }
+        }
+
+    }
+
+    @media (min-width: 768px) {
+        nav {
+            .menu {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+                position: static;
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                background-color: transparent;
+                padding: 0;
+                border-radius: 0;
+
+                .nav-menu {
+                    display: flex;
+                    align-items: center;
+                    gap: 1.5rem;
+                    
+                    li {
+                        margin-bottom: 0;
+                    }
+                }
+
+                .auth-section {
+                    flex-direction: row;
+                }
+            }
+            .hamburger-menu {
+                display: none;
+            }
+        }
+    }
+}

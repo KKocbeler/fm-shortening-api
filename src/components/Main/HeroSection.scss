@@ -1,0 +1,51 @@
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3rem 1rem;
+    .hero-left {
+        text-align: center;
+        order: 2;
+        h2 {
+
+            font-size: 2rem;
+            line-height: 2.5rem;
+            color: var(--gray-950);
+
+        }
+
+        p {
+            margin: 1rem 0 3rem;
+        }
+
+        a {
+            padding: .75rem 1.5rem;
+            border-radius: 4rem;
+        }
+    }
+
+}
+
+@media (min-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 3rem;
+        .hero-left {
+            text-align: start;
+            order: 0;
+            h2 {
+                font-size: 4rem;
+                line-height: 4.5rem;
+            }
+        }
+    }
+
+    .hero-right {
+        position: relative;
+
+        img {
+            position: absolute;
+            left: 15%;
+        }
+    }
+}

@@ -1,0 +1,95 @@
+.advanced-statistics {
+    margin-top: 3rem;
+    .header {
+        text-align: center;
+        margin-bottom: 2rem;
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--gray-950);
+            margin-bottom: .75rem;
+        }
+    }
+
+    .content {
+        position: relative;
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; right: 50%;
+            transform: translateX(50%);
+            width: .75rem; height: 100%;
+            background-color: var(--blue-400);
+            z-index: -1;
+        }
+        .content-list {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6rem;
+            .content-list__item {
+                position: relative;
+                background-color: white;
+                border: 1px solid var(--blue-400);
+                padding: 4rem 1rem 2rem 1rem;
+                border-radius: 10px;
+                text-align: center;
+                h3 {
+                    color: var(--gray-950);
+                    font-size: 1.25rem;
+                    margin-bottom: .5rem;
+
+                }
+                .item-img{
+                    position: absolute;
+                    top: -2.25rem; left: 50%;
+                    transform: translateX(-50%);
+                    background-color: white;
+                    border: 2px solid var(--blue-400);
+                    border-radius: 50%;
+                    padding: 1px;
+                    img {
+                        display: block;
+                        padding: 1rem;
+                        background-color: var(--purple-950);
+                        border-radius: 50%;
+                        width: auto; height: 4.5rem;
+                    }
+                }
+
+            }
+        }
+    }
+
+    @media (min-width: 768px) {
+        margin-top: 5rem;
+        .header {
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        .content {
+            &::after {
+                content: "";
+                top: 50%; left: 0; right: 0;
+                transform: translateX(0);
+                width: 100%; height: .75rem;
+            }
+
+            .content-list {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-top: 0;
+
+                .content-list__item {
+                    padding: 4rem 2rem 0rem 2rem;
+                    text-align: start;
+                    height: 17rem;
+                    .item-img {
+                        top: -2.25rem;
+                    }
+                }
+            }
+        }
+    }
+}
